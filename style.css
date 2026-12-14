@@ -1,0 +1,106 @@
+/* EMERALD ESCAPES - SHARED CSS */
+
+:root {
+    --ee-primary: #166534;
+    --ee-forest: #12472E;
+    --ee-accent: #F1C575;
+}
+
+/* Light theme background + brand green for Bootstrap's "success" colour.
+   This makes text-success, text-bg-success, bg-success and success alerts
+   use the Emerald Escapes green instead of Bootstrap's default (#198754).
+   Dark mode keeps Bootstrap's lighter default so it stays readable. */
+html[data-bs-theme="light"] {
+    --bs-body-bg: #F2F7F2;
+    --bs-body-color: #173128;
+
+    --bs-success: #166534;
+    --bs-success-rgb: 22, 101, 52;
+    --bs-success-text-emphasis: #12472E;
+}
+
+/* Outline buttons in brand green (light mode) */
+[data-bs-theme="light"] .btn-outline-success {
+    --bs-btn-color: var(--ee-primary);
+    --bs-btn-border-color: var(--ee-primary);
+    --bs-btn-hover-bg: var(--ee-primary);
+    --bs-btn-hover-border-color: var(--ee-primary);
+    --bs-btn-active-bg: var(--ee-forest);
+    --bs-btn-active-border-color: var(--ee-forest);
+    --bs-btn-disabled-color: var(--ee-primary);
+    --bs-btn-disabled-border-color: var(--ee-primary);
+}
+
+/* Google Fonts */
+body {
+    font-family: "Inter", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand {
+    font-family: "Poppins", sans-serif;
+}
+
+/* Brand footer */
+.site-footer {
+    background-color: var(--ee-forest);
+}
+
+.site-footer a {
+    color: #FFFFFF;
+}
+
+.site-footer a:hover {
+    color: var(--ee-accent);
+}
+
+/* Customise Bootstrap's success button */
+.btn-success {
+    --bs-btn-bg: var(--ee-primary);
+    --bs-btn-border-color: var(--ee-primary);
+    --bs-btn-hover-bg: var(--ee-forest);
+    --bs-btn-hover-border-color: var(--ee-forest);
+    --bs-btn-active-bg: var(--ee-forest);
+    --bs-btn-active-border-color: var(--ee-forest);
+}
+
+
+/* DARK GREEN THEME - BOOTSTRAP 5.3 */
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #101F18;
+    --bs-body-bg-rgb: 16, 31, 24;
+
+    --bs-body-color: #E8F2EB;
+    --bs-body-color-rgb: 232, 242, 235;
+
+    --bs-secondary-bg: #1A3024;
+    --bs-secondary-bg-rgb: 26, 48, 36;
+
+    --bs-tertiary-bg: #203B2B;
+    --bs-tertiary-bg-rgb: 32, 59, 43;
+
+    --bs-secondary-color: #B8D1BF;
+    --bs-border-color: #3E5B48;
+
+    --bs-emphasis-color: #FFFFFF;
+    --bs-heading-color: #E8F2EB;
+}
+
+/* Theme button - Emerald Escapes green */
+
+.theme-toggle {
+    --bs-btn-color: #166534;
+    --bs-btn-border-color: #166534;
+    --bs-btn-hover-bg: #166534;
+    --bs-btn-hover-border-color: #166534;
+    --bs-btn-hover-color: #FFFFFF;
+}
+
+/* Dark mode */
+[data-bs-theme="dark"] .theme-toggle {
+    --bs-btn-color: white;
+    --bs-btn-border-color: #B8D1BF;
+    --bs-btn-hover-bg: #12472E;
+    --bs-btn-hover-border-color: #B8D1BF;
+    --bs-btn-hover-color: #FFFFFF;
+}

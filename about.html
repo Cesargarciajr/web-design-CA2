@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en-IE" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About | Emerald Escapes</title>
+  <meta name="description" content="Learn about Emerald Escapes: our mission, values, how booking works, customer testimonials and answers to common questions.">
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- BOOTSTRAP 5.3.9 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- FONT AWESOME -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet">
+
+  <!-- SHARED CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- PAGE-SPECIFIC CSS -->
+  <link rel="stylesheet" href="about.css">
+
+
+  <!-- FAVICON -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- SHARED DARK MODE: loaded in <head> so the saved theme applies before the page is drawn -->
+  <script src="theme.js"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- ACCESSIBILITY -->
+  <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 bg-white text-dark p-2">
+    Skip to main content
+  </a>
+
+  <!-- SHARED HEADER -->
+  <header class="sticky-top">
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom py-3" aria-label="Main navigation">
+
+      <div class="container">
+
+        <!-- BRAND -->
+        <a class="navbar-brand fw-bold" href="index.html">
+
+          <i class="fa-solid fa-clover text-success me-2" aria-hidden="true"></i>
+
+          Emerald Escapes
+        </a>
+
+        <!-- MOBILE TOGGLER -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAVIGATION -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                Home
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="about.html">
+                About
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="experiences.html">
+                Experiences
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">
+                Contact & Booking
+              </a>
+            </li>
+
+            <!-- DARK MODE -->
+            <li class="nav-item ms-lg-2">
+              <button id="themeToggleBtn" type="button" class="btn btn-outline-success btn-sm" aria-pressed="false">
+
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+
+                <span class="theme-label">
+                  Dark Mode
+                </span>
+              </button>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <main id="main-content" class="flex-grow-1">
+
+    <!-- 1. PAGE INTRODUCTION -->
+    <section class="container py-5">
+
+      <h1 class="fw-bold mb-3">
+        About Emerald Escapes
+      </h1>
+
+      <p class="lead text-body-secondary">
+        At Emerald Escapes, we pride ourselves on giving you the authentic Irish experience you won't find at 1am in Temple Bar
+      </p>
+
+    </section>
+
+
+    <!-- 2. OUR MISSION -->
+    <section class="container py-5">
+
+      <h2 class="fw-bold mb-3">
+        Our Mission
+      </h2>
+
+      <div class="row align-items-center g-4">
+
+        <div class="col-12 col-md-7">
+
+          <p class="lead text-body-secondary">
+            For too long, tourists have come to Ireland and went home with the impression that the peak of our culture was a €10 pint from Temple Bar, or .. Jedward ..
+          </p>
+
+          <p class="lead text-body-secondary">
+            We set up Emerald Escapes back in 1845 with the aim of giving customers the most authentically Irish experience possible. Our first tour was given to Frederick Douglass and since then we've brought JFK on a pub crawl in 1957, had Grace Kelly tog out at corner back in a camogie match in 1962 and even had Thierry Henry on a reconciliation tour in 2009, when he visited every home in Ireland to apologise. From attending a local hurling game, to chowing on your first Supermacs (medical insurance required), you'll come away feeling greener than ever before.
+          </p>
+
+        </div>
+
+        <div class="col-12 col-md-5">
+          <img src="images/gorgeous_doolin1.jpg" width="670" height="458" loading="lazy"
+            class="img-fluid rounded-3 mission-image" alt="Colourful buildings in Doolin at sunset">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 3. OUR VALUES -->
+    <section class="container py-5 bg-body">
+
+      <h2 class="text-body-emphasis mb-4">Our Values</h2>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <div class="col">
+          <article class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <h3 class="h5 text-body-emphasis">Local culture</h3>
+              <p class="text-body-secondary">Ireland is more diaspora than people realise (just observe someone from Donegal talking to someone from Cork), so it is important that we dive in to what makes each province, county or town special. That means exposing you to the Hurling culture of Kilkenny, the (freezing) beaches of Donegal, or the Crab Island hike of Doolin, county Clare.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <h3 class="h5 text-body-emphasis">Authenticity</h3>
+              <p class="text-body-secondary">We aim to make your trip 100% authentically Irish, with ideas proposed by the local community. There'll be no cheesy Leprechaun hunts or stories of giants, you'll be immersed in Ireland's rich culture and history.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <h3 class="h5 text-body-emphasis">Craic!</h3>
+              <p class="text-body-secondary">Most importantly, we want you to have fun throughout your stay! The Irish are known for our fun and hospitality, and we want you to feel comfortable and have great craic!</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 4. HOW IT WORKS -->
+    <section class="container py-5">
+
+      <h2 class="text-body-emphasis mb-4">How It Works</h2>
+
+      <div class="row g-3">
+
+        <div class="col-12 col-md-4">
+          <div class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <span class="badge bg-success mb-3">Step 1</span>
+              <h3 class="h5 text-body-emphasis">Browse</h3>
+              <p class="text-body-secondary">
+                Explore our collection of Irish experiences and find the ones that suit you.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <span class="badge bg-success mb-3">Step 2</span>
+              <h3 class="h5 text-body-emphasis">Enquire</h3>
+              <p class="text-body-secondary">
+                Send us your details and tell us which experience interests you.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <div class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <span class="badge bg-success mb-3">Step 3</span>
+              <h3 class="h5 text-body-emphasis">Plan</h3>
+              <p class="text-body-secondary">
+                We will help confirm the details so you can prepare for your adventure.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 5. CUSTOMER TESTIMONIALS -->
+    <section class="container py-5 bg-body">
+
+      <h2 class="text-body-emphasis mb-4">Customer Testimonials</h2>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <div class="col">
+          <article class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <h3 class="h5 text-body-emphasis">Ronan and Naomi Ferguson</h3>
+              <p class="text-body-secondary">We booked through Emerald Escapes to uncover the parts of Ireland we weren't exposed to. We will be coming back for more romantic walks through the guided bogland adventure!</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <h3 class="h5 text-body-emphasis">Cesar Garcia</h3>
+              <p class="text-body-secondary">I started my weekend at the Doolin traditional pub tour.. I actually stayed there for the full weekend and someone on the bog tour woke me up.. I don't remember a whole lot but I will definitely be back!</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card h-100 bg-body-tertiary border">
+            <div class="card-body">
+              <h3 class="h5 text-body-emphasis">Professor Derek Caprani</h3>
+              <p class="text-body-secondary">I came to learn more about some of Ireland's rich and tragic history. The famine heritage journey and Michael Collins experience will stay with me forever.</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 6. FREQUENTLY ASKED QUESTIONS (filtered by about.js) -->
+    <section class="container py-5">
+
+      <h2 class="text-body-emphasis mb-4">Frequently Asked Questions</h2>
+
+      <div class="mb-4">
+        <button type="button" class="btn btn-success faq-filter" data-filter="all">
+          All
+        </button>
+
+        <button type="button" class="btn btn-outline-success faq-filter" data-filter="booking">
+          Booking
+        </button>
+
+        <button type="button" class="btn btn-outline-success faq-filter" data-filter="experiences">
+          Experiences
+        </button>
+      </div>
+
+      <div class="accordion" id="faqAccordion">
+
+        <!-- Question 1 -->
+        <div class="accordion-item" data-category="experiences">
+          <h3 class="accordion-header" id="headingOne">
+            <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#answerOne"
+              aria-expanded="false"
+              aria-controls="answerOne">
+              What do I need to bring?
+            </button>
+          </h3>
+
+          <div id="answerOne"
+            class="accordion-collapse collapse"
+            aria-labelledby="headingOne"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Rainwear! Waterproof jacket, umbrella, wellies, etc. A new liver is also advisable.
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="accordion-item" data-category="booking">
+          <h3 class="accordion-header" id="headingTwo">
+            <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#answerTwo"
+              aria-expanded="false"
+              aria-controls="answerTwo">
+              Is there a refund policy?
+            </button>
+          </h3>
+
+          <div id="answerTwo"
+            class="accordion-collapse collapse"
+            aria-labelledby="headingTwo"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              No :)
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="accordion-item" data-category="booking">
+          <h3 class="accordion-header" id="headingThree">
+            <button class="accordion-button collapsed" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#answerThree"
+              aria-expanded="false"
+              aria-controls="answerThree">
+              How do I book?
+            </button>
+          </h3>
+
+          <div id="answerThree"
+            class="accordion-collapse collapse"
+            aria-labelledby="headingThree"
+            data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Submit your details through the contact us section and we will reach out to provide a quote based on this.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 7. NEXT STEP -->
+    <section class="py-5 bg-body-tertiary">
+      <div class="container text-center">
+
+        <h2 class="text-body-emphasis mb-3">Ready to Explore?</h2>
+
+        <p class="text-body-secondary mb-4">
+          Browse our experiences or contact us to start planning your Irish adventure.
+        </p>
+
+        <a href="experiences.html" class="btn btn-success me-2">
+          View Experiences
+        </a>
+
+        <a href="contact.html" class="btn btn-outline-success">
+          Contact us
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer text-white mt-auto py-5">
+
+    <div class="container">
+
+      <div class="row g-4">
+
+        <!-- BRAND -->
+        <div class="col-md-6">
+
+          <h2 class="h4 fw-bold text-white">
+            <i class="fa-solid fa-clover me-2" aria-hidden="true"></i>
+            Emerald Escapes
+          </h2>
+
+          <p class="mb-0">
+            Authentic Irish adventures,
+            local culture and unforgettable
+            experiences.
+          </p>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="col-md-3">
+
+          <h2 class="h5 fw-semibold text-white">
+            Quick Links
+          </h2>
+
+          <ul class="list-unstyled">
+
+            <li class="mb-2">
+              <a href="index.html">Home</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="about.html">About</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="experiences.html">
+                Experiences
+              </a>
+            </li>
+
+            <li>
+              <a href="contact.html">
+                Contact
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="col-md-3">
+
+          <h2 class="h5 fw-semibold text-white">
+            Plan Your Trip
+          </h2>
+
+          <p>Ready for your Irish adventure?</p>
+
+          <a href="contact.html" class="btn btn-success">
+
+            Book Now
+            <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <hr class="my-4">
+
+      <div class="text-center small">
+        &copy; 2026 Emerald Escapes.
+        Web Design and Client Side Scripting Group Project
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- BOOTSTRAP JS BUNDLE -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+
+
+  <!-- PAGE-SPECIFIC JS -->
+   <script src="about.js"></script>
+
+</body>
+
+</html>

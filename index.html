@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-IE" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Home | Emerald Escapes</title>
+  <meta name="description" content="Discover authentic Irish experiences with Emerald Escapes.">
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- BOOTSTRAP 5.3.9 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- FONT AWESOME -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet">
+
+  <!-- SHARED CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PAGE-SPECIFIC CSS -->
+  <link rel="stylesheet" href="home.css">
+
+  <!-- FAVICON -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- SHARED DARK MODE: loaded in <head> so the saved theme applies before the page is drawn -->
+  <script src="theme.js"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- ACCESSIBILITY -->
+  <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 bg-white text-dark p-2">
+    Skip to main content
+  </a>
+
+  <!-- SHARED HEADER -->
+  <header class="sticky-top">
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom py-3" aria-label="Main navigation">
+
+      <div class="container">
+
+        <!-- BRAND -->
+        <a class="navbar-brand fw-bold" href="index.html">
+
+          <i class="fa-solid fa-clover text-success me-2" aria-hidden="true"></i>
+
+          Emerald Escapes
+        </a>
+
+        <!-- MOBILE TOGGLER -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAVIGATION -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">
+                Home
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">
+                About
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="experiences.html">
+                Experiences
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">
+                Contact & Booking
+              </a>
+            </li>
+
+            <!-- DARK MODE -->
+            <li class="nav-item ms-lg-2">
+              <button id="themeToggleBtn" type="button" class="btn btn-outline-success btn-sm" aria-pressed="false">
+
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+
+                <span class="theme-label">
+                  Dark Mode
+                </span>
+              </button>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <main id="main-content" class="flex-grow-1">
+
+    <!-- SPLIT HERO SECTION -->
+    <section class="hero-section bg-body py-4 py-lg-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+
+          <!-- Left column which is the heading, intro copy and the primary button -->
+          <div class="col-lg-6">
+            <h1 class="hero-title text-body-emphasis fw-bold mb-3">
+              An Authentic Irish Experience
+            </h1>
+            <p class="hero-lead text-body-secondary mb-4">
+              Discover local culture, unforgettable places and unique tours across Ireland. There's more to Ireland... dan dis.
+            </p>
+            <a href="experiences.html" class="btn btn-success btn-lg">
+              Explore Experiences
+            </a>
+          </div>
+
+          <!-- Right column: the hero photograph. We used Cliffs of Moher in Clare -->
+          <div class="col-lg-6">
+            <img src="images/cliff_of_moher.webp" width="1000" height="667"
+                 alt="Visitors looking out over the Cliffs of Moher in North-west Clare"
+                 class="hero-img img-fluid rounded-3 shadow-sm w-100">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+<!-- FEATURED EXPERIENCES SECTION -->
+    <section class="featured-experiences bg-body-tertiary py-5 border-top border-bottom">
+      <div class="container">
+
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-body-emphasis">Featured Experiences</h2>
+          <p class="text-body-secondary mb-0">
+            Three highlights from our 15 authentic experiences across Ireland.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Card 1 -->
+          <div class="col-md-4">
+            <div class="card h-100 bg-body border-0 shadow-sm overflow-hidden">
+              <img src="images/parteen.jpg" width="653" height="470" loading="lazy"
+                   alt="Hurling match with a Parteen-Meelick player in blue running ahead of two opponents in red and black"
+                   class="card-img-top featured-card-img">
+              <div class="card-body d-flex flex-column p-4">
+                <span class="badge text-bg-success align-self-start mb-3">Sport &middot; Clare</span>
+                <h3 class="h5 card-title fw-bold text-body-emphasis">County Final Hurling Weekend</h3>
+                <p class="card-text text-body-secondary flex-grow-1">
+                  Get the full matchday experience of Ireland's very own sport, hurling, starting with a fry-up in a player's home and a tour of Ennis pubs before the final in Cusack Park.
+                </p>
+                <a href="experiences.html?experience=hurling-final" class="btn btn-outline-success mt-3 align-self-start">
+                  View Experience
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-md-4">
+            <div class="card h-100 bg-body border-0 shadow-sm overflow-hidden">
+              <img src="images/gorgeous_doolin1.jpg" width="670" height="458" loading="lazy"
+                   alt="Trad pubs and colourful houses in Doolin"
+                   class="card-img-top featured-card-img">
+              <div class="card-body d-flex flex-column p-4">
+                <span class="badge text-bg-success align-self-start mb-3">Doolin &middot; Clare</span>
+                <h3 class="h5 card-title fw-bold text-body-emphasis">Doolin Traditional Pub Tour</h3>
+                <p class="card-text text-body-secondary flex-grow-1">
+                  Visit historic spots starting with McDermott's, in the same family since 1860, followed by Gus O'Connor's, a mainstay of Irish traditional music for a century, and more.
+                </p>
+                <a href="experiences.html?experience=doolin-pub" class="btn btn-outline-success mt-3 align-self-start">
+                  View Experience
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-md-4">
+            <div class="card h-100 bg-body border-0 shadow-sm overflow-hidden">
+              <img src="images/michael_collins.jpg" width="476" height="644" loading="lazy"
+                   alt="Black-and-white portrait of Michael Collins seated with his arms folded"
+                   class="card-img-top featured-card-img collins-img">
+              <div class="card-body d-flex flex-column p-4">
+                <span class="badge text-bg-success align-self-start mb-3">History &middot; Cork</span>
+                <h3 class="h5 card-title fw-bold text-body-emphasis">The Michael Collins Experience</h3>
+                <p class="card-text text-body-secondary flex-grow-1">
+                  Start the day at Michael Collins's birthplace and finish at Béal na Bláth on a guided historical tour of his life and legacy.
+                </p>
+                <a href="experiences.html?experience=collins" class="btn btn-outline-success mt-3 align-self-start">
+                  View Experience
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 'YOUR ADVENTURE STARTS HERE' section  -->
+    <section class="adventure-steps bg-body py-5">
+      <div class="container">
+
+        <div class="card bg-body-tertiary border-0 shadow-sm p-4 p-lg-5 rounded-4">
+
+          <div class="mb-4">
+            <h2 class="fw-bold text-body-emphasis mb-2">Your Adventure Starts Here</h2>
+            <p class="text-body-secondary mb-0">
+              Find out how Emerald Escapes helps you explore the real Ireland.
+            </p>
+          </div>
+
+          <!-- 3 Interactive Step Squares section -->
+          <div class="row g-3 mb-4" role="group" aria-label="How Emerald Escapes works">
+
+            <div class="col-md-4">
+              <button type="button" class="step-card active w-100 text-center p-4 rounded-3" data-step="0" aria-pressed="true">
+                <i class="fa-regular fa-compass fa-lg text-success mb-2 d-block" aria-hidden="true"></i>
+                <span class="fw-semibold text-body-emphasis">1. Explore</span>
+              </button>
+            </div>
+
+            <div class="col-md-4">
+              <button type="button" class="step-card w-100 text-center p-4 rounded-3" data-step="1" aria-pressed="false">
+                <i class="fa-regular fa-calendar-check fa-lg text-success mb-2 d-block" aria-hidden="true"></i>
+                <span class="fw-semibold text-body-emphasis">2. Enquire</span>
+              </button>
+            </div>
+
+            <div class="col-md-4">
+              <button type="button" class="step-card w-100 text-center p-4 rounded-3" data-step="2" aria-pressed="false">
+                <i class="fa-solid fa-camera-retro fa-lg text-success mb-2 d-block" aria-hidden="true"></i>
+                <span class="fw-semibold text-body-emphasis">3. Experience</span>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Dynamic Step Content section -->
+          <div id="stepContentBox" class="pt-2" aria-live="polite">
+            <h3 id="stepTitle" class="h5 fw-bold text-body-emphasis mb-2">Discover Ireland</h3>
+            <p id="stepDescription" class="text-body-secondary mb-3">
+              Browse our collection of real Irish experiences, from local sporting events to some gas cultural adventures!
+            </p>
+            <a id="stepLink" href="experiences.html" class="btn btn-outline-success btn-sm">
+              Browse Experiences
+            </a>
+          </div>
+
+          <p class="small text-body-secondary mt-4 mb-0">
+            Click each step to preview the interaction.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer text-white mt-auto py-5">
+
+    <div class="container">
+
+      <div class="row g-4">
+
+        <!-- BRAND -->
+        <div class="col-md-6">
+
+          <h2 class="h4 fw-bold text-white">
+            <i class="fa-solid fa-clover me-2" aria-hidden="true"></i>
+            Emerald Escapes
+          </h2>
+
+          <p class="mb-0">
+            Authentic Irish adventures,
+            local culture and unforgettable
+            experiences.
+          </p>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="col-md-3">
+
+          <h2 class="h5 fw-semibold text-white">
+            Quick Links
+          </h2>
+
+          <ul class="list-unstyled">
+
+            <li class="mb-2">
+              <a href="index.html">Home</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="about.html">About</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="experiences.html">
+                Experiences
+              </a>
+            </li>
+
+            <li>
+              <a href="contact.html">
+                Contact
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="col-md-3">
+
+          <h2 class="h5 fw-semibold text-white">
+            Plan Your Trip
+          </h2>
+
+          <p>Ready for your Irish adventure?</p>
+
+          <a href="contact.html" class="btn btn-success">
+
+            Book Now
+            <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <hr class="my-4">
+
+      <div class="text-center small">
+        &copy; 2026 Emerald Escapes.
+        Web Design and Client Side Scripting Group Project
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- BOOTSTRAP JS BUNDLE -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+
+  <!-- PAGE-SPECIFIC JS: "YOUR ADVENTURE STARTS HERE" -->
+  <script src="home.js"></script>
+
+</body>
+
+</html>

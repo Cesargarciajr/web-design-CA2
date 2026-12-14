@@ -1,0 +1,19 @@
+
+/* CONTACT PAGE - MINIMAL CUSTOM CSS */
+
+/* Branded form card */
+.contact-form-card {
+    border-top: 4px solid #166534 !important;
+}
+
+/* Image column inside the form card.
+   The image is absolutely positioned, so it fills the column
+   and stretches to the form's height on desktop. */
+.contact-image {
+    min-height: 220px;
+}
+
+/* Confirmation modal: keep the line breaks the user typed in their message */
+.summary-message {
+    white-space: pre-line;
+}

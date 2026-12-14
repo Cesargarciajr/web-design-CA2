@@ -1,0 +1,7 @@
+# macOS / editor files
+.DS_Store
+.vscode/
+
+# Assessment documents (submitted through Moodle, not published on the website)
+*.pdf
+*.docx

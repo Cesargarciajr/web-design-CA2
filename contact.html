@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-IE" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact & Booking | Emerald Escapes</title>
+  <meta name="description" content="Contact Emerald Escapes to enquire about authentic Irish tours and experiences.">
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- BOOTSTRAP 5.3.9 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+  <!-- FONT AWESOME -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet">
+
+  <!-- SHARED CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PAGE-SPECIFIC CSS -->
+  <link rel="stylesheet" href="contact.css">
+
+
+  <!-- FAVICON -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- SHARED DARK MODE: loaded in <head> so the saved theme applies before the page is drawn -->
+  <script src="theme.js"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- ACCESSIBILITY -->
+  <a href="#main-content" class="visually-hidden-focusable position-absolute top-0 start-0 bg-white text-dark p-2">
+    Skip to main content
+  </a>
+
+  <!-- SHARED HEADER -->
+  <header class="sticky-top">
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom py-3" aria-label="Main navigation">
+
+      <div class="container">
+
+        <!-- BRAND -->
+        <a class="navbar-brand fw-bold" href="index.html">
+
+          <i class="fa-solid fa-clover text-success me-2" aria-hidden="true"></i>
+
+          Emerald Escapes
+        </a>
+
+        <!-- MOBILE TOGGLER -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAVIGATION -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">
+                Home
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">
+                About
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="experiences.html">
+                Experiences
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="contact.html">
+                Contact & Booking
+              </a>
+            </li>
+
+            <!-- DARK MODE -->
+            <li class="nav-item ms-lg-2">
+              <button id="themeToggleBtn" type="button" class="btn btn-outline-success btn-sm" aria-pressed="false">
+
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+
+                <span class="theme-label">
+                  Dark Mode
+                </span>
+              </button>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <main id="main-content" class="flex-grow-1">
+
+    <!-- PAGE INTRODUCTION -->
+    <section class="bg-body-tertiary border-bottom py-5">
+      <div class="container">
+
+        <h1 class="fw-bold text-body-emphasis">
+          Contact & Booking Enquiry
+        </h1>
+
+        <p class="lead text-body-secondary mb-2">
+          Have a question or planning your next Irish adventure?
+          We'd love to hear from you.
+        </p>
+
+        <p class="small mb-0">
+          <i class="fa-solid fa-circle-info text-success me-1" aria-hidden="true"></i>
+          This is a demonstration enquiry form.
+          No payment or confirmed booking is made.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- CONTACT FORM & INFORMATION -->
+    <section class="container py-5">
+
+      <!-- COMBINED CARD: FORM + IMAGE -->
+      <div class="card border shadow-sm contact-form-card overflow-hidden">
+
+        <div class="row g-0">
+
+          <!-- FORM COLUMN -->
+          <div class="col-12 col-lg-7">
+
+            <div class="card-body p-3 p-md-4 p-xl-5">
+
+              <h2 class="h4 fw-bold text-body-emphasis mb-2">
+                Enquiry Form
+              </h2>
+
+              <p class="text-body-secondary small mb-4">
+                Fields marked with * are required.
+                Experience and date are required for booking enquiries.
+              </p>
+
+              <!-- SUBMISSION RESULT -->
+              <div id="formStatus" class="alert d-none" role="status" aria-live="polite" tabindex="-1"></div>
+
+              <form id="bookingForm" novalidate>
+
+                <div class="row g-3">
+
+                  <!-- FULL NAME -->
+                  <div class="col-12 col-md-6">
+
+                    <label for="fullName" class="form-label">
+                      Full Name *
+                    </label>
+
+                    <input type="text" id="fullName" name="fullName" class="form-control"
+                      placeholder="Enter your full name" autocomplete="name" minlength="2" maxlength="80"
+                      aria-describedby="fullNameError" required>
+
+                    <div id="fullNameError" class="invalid-feedback">
+                      Please enter your full name.
+                    </div>
+
+                  </div>
+
+
+                  <!-- EMAIL -->
+                  <div class="col-12 col-md-6">
+
+                    <label for="email" class="form-label">
+                      Email Address *
+                    </label>
+
+                    <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com"
+                      autocomplete="email" aria-describedby="emailError" required>
+
+                    <div id="emailError" class="invalid-feedback">
+                      Please enter a valid email address.
+                    </div>
+
+                  </div>
+
+
+                  <!-- PHONE -->
+                  <div class="col-12 col-md-6">
+
+                    <label for="phone" class="form-label">
+                      Phone Number *
+                    </label>
+
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+353 87 123 4567"
+                      autocomplete="tel" pattern="[+0-9() .-]{7,20}" maxlength="20" aria-describedby="phoneError"
+                      required>
+
+                    <div id="phoneError" class="invalid-feedback">
+                      Please enter a valid phone number.
+                    </div>
+
+                  </div>
+
+
+                  <!-- ENQUIRY TYPE -->
+                  <div class="col-12 col-md-6">
+
+                    <label for="queryType" class="form-label">
+                      Enquiry Type *
+                    </label>
+
+                    <select id="queryType" name="queryType" class="form-select" aria-describedby="queryTypeError"
+                      required>
+
+                      <option value="">
+                        Choose an enquiry type
+                      </option>
+
+                      <option value="Booking">Booking</option>
+                      <option value="General">General Information</option>
+                      <option value="Payment">Payment Question</option>
+                      <option value="Other">Other</option>
+
+                    </select>
+
+                    <div id="queryTypeError" class="invalid-feedback">
+                      Please select an enquiry type.
+                    </div>
+
+                  </div>
+
+
+                  <!-- EXPERIENCE -->
+                  <div class="col-12 col-md-6">
+
+                    <label for="selectedExperience" class="form-label">
+                      Experience
+                    </label>
+
+                    <select id="selectedExperience" name="selectedExperience" class="form-select"
+                      aria-describedby="experienceHelp selectedExperienceError">
+
+                      <option value="">
+                        Select an experience
+                      </option>
+
+                      <!-- Values and names must match the data-experience-id
+                           and titles used on experiences.html / experiences.js -->
+
+                      <option value="hurling-final">
+                        County Final Hurling Weekend
+                      </option>
+
+                      <option value="play-match">
+                        Hurling and Camogie Skills Day
+                      </option>
+
+                      <option value="bohs">
+                        Bohemians FC Matchday Experience
+                      </option>
+
+                      <option value="doolin-pub">
+                        Doolin Traditional Pub Tour
+                      </option>
+
+                      <option value="doolin-food">
+                        Doolin Food and Cafe Tour
+                      </option>
+
+                      <option value="doolin-hike">
+                        Doolin and Crab Island Hike
+                      </option>
+
+                      <option value="collins">
+                        The Michael Collins Experience
+                      </option>
+
+                      <option value="famine">
+                        Great Famine Heritage Journey
+                      </option>
+
+                      <option value="hume">
+                        The John Hume Experience
+                      </option>
+
+                      <option value="bog">
+                        Guided Bogland Adventure
+                      </option>
+
+                      <option value="foxes">
+                        Fantastic Irish Foxes
+                      </option>
+
+                      <option value="ros-na-run">
+                        Irish-Language TV Studio Experience
+                      </option>
+
+                      <option value="weather">
+                        Irish Weather Optimism Tour
+                      </option>
+
+                      <option value="grand-tour">
+                        The Grand Tour
+                      </option>
+
+                      <option value="potholes">
+                        Mind the Pothole Scenic Byway
+                      </option>
+
+                    </select>
+
+                    <div id="experienceHelp" class="form-text">
+                      Required for booking enquiries.
+                    </div>
+
+                    <div id="selectedExperienceError" class="invalid-feedback">
+                      Please choose an experience.
+                    </div>
+
+                  </div>
+
+
+                  <!-- PREFERRED DATE -->
+                  <div class="col-12 col-md-6">
+
+                    <label for="bookingDate" class="form-label">
+                      Preferred Date
+                    </label>
+
+                    <input type="date" id="bookingDate" name="bookingDate" class="form-control"
+                      aria-describedby="dateHelp bookingDateError">
+
+                    <div id="dateHelp" class="form-text">
+                      Required for booking enquiries.
+                    </div>
+
+                    <div id="bookingDateError" class="invalid-feedback">
+                      Please choose a valid date.
+                    </div>
+
+                  </div>
+
+
+                  <!-- MESSAGE -->
+                  <div class="col-12">
+
+                    <label for="message" class="form-label">
+                      Message / Special Requests
+                    </label>
+
+                    <textarea id="message" name="message" class="form-control" rows="5" maxlength="500"
+                      placeholder="Tell us more about your enquiry..."
+                      aria-describedby="messageCount messageError"></textarea>
+
+                    <div class="d-flex justify-content-end">
+                      <small id="messageCount" class="text-body-secondary mt-1">
+                        0 / 500 characters
+                      </small>
+                    </div>
+
+                    <div id="messageError" class="invalid-feedback">
+                      Maximum 500 characters.
+                    </div>
+
+                  </div>
+
+
+                  <!-- SUBMIT -->
+                  <div class="col-12">
+
+                    <button type="submit" class="btn btn-success btn-lg w-100">
+
+                      <i class="fa-solid fa-paper-plane me-2" aria-hidden="true"></i>
+
+                      Send Enquiry
+
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+
+
+          <!-- IMAGE COLUMN: banner on top for mobile, full-height panel on the right for desktop -->
+          <div class="col-12 col-lg-5 order-first order-lg-last position-relative contact-image">
+
+            <img src="images/ireland-countryside-coast.webp" width="1200" height="1200"
+              class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
+              alt="Illustration of travellers overlooking Ireland's green countryside and dramatic Atlantic coastline"
+              loading="lazy">
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ENQUIRY CONFIRMATION MODAL -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2 class="modal-title h5 fw-bold text-body-emphasis" id="confirmModalLabel">
+            <i class="fa-solid fa-clipboard-list text-success me-2" aria-hidden="true"></i>
+            Confirm Your Enquiry
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <p class="small text-body-secondary">
+            Please check your details below before sending.
+          </p>
+
+          <dl class="row mb-0">
+
+            <dt class="col-sm-4">Name</dt>
+            <dd id="summaryName" class="col-sm-8 text-body-secondary"></dd>
+
+            <dt class="col-sm-4">Email</dt>
+            <dd id="summaryEmail" class="col-sm-8 text-body-secondary text-break"></dd>
+
+            <dt class="col-sm-4">Phone</dt>
+            <dd id="summaryPhone" class="col-sm-8 text-body-secondary"></dd>
+
+            <dt class="col-sm-4">Enquiry Type</dt>
+            <dd id="summaryType" class="col-sm-8 text-body-secondary"></dd>
+
+            <dt class="col-sm-4">Experience</dt>
+            <dd id="summaryExperience" class="col-sm-8 text-body-secondary"></dd>
+
+            <dt class="col-sm-4">Preferred Date</dt>
+            <dd id="summaryDate" class="col-sm-8 text-body-secondary"></dd>
+
+            <dt class="col-sm-4">Message</dt>
+            <dd id="summaryMessage" class="col-sm-8 text-body-secondary mb-0 text-break summary-message"></dd>
+
+          </dl>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>
+            Go Back &amp; Edit
+          </button>
+          <button type="button" id="confirmSend" class="btn btn-success">
+            <i class="fa-solid fa-paper-plane me-1" aria-hidden="true"></i>
+            Confirm &amp; Send
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer text-white mt-auto py-5">
+
+    <div class="container">
+
+      <div class="row g-4">
+
+        <!-- BRAND -->
+        <div class="col-md-6">
+
+          <h2 class="h4 fw-bold text-white">
+            <i class="fa-solid fa-clover me-2" aria-hidden="true"></i>
+            Emerald Escapes
+          </h2>
+
+          <p class="mb-0">
+            Authentic Irish adventures,
+            local culture and unforgettable
+            experiences.
+          </p>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="col-md-3">
+
+          <h2 class="h5 fw-semibold text-white">
+            Quick Links
+          </h2>
+
+          <ul class="list-unstyled">
+
+            <li class="mb-2">
+              <a href="index.html">Home</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="about.html">About</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="experiences.html">
+                Experiences
+              </a>
+            </li>
+
+            <li>
+              <a href="contact.html">
+                Contact
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="col-md-3">
+
+          <h2 class="h5 fw-semibold text-white">
+            Plan Your Trip
+          </h2>
+
+          <p>Ready for your Irish adventure?</p>
+
+          <a href="contact.html" class="btn btn-success">
+
+            Book Now
+            <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <hr class="my-4">
+
+      <div class="text-center small">
+        &copy; 2026 Emerald Escapes.
+        Web Design and Client Side Scripting Group Project
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- BOOTSTRAP JS BUNDLE -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+
+
+
+  <!-- CONTACT PAGE JAVASCRIPT -->
+  <script src="contact.js"></script>
+
+</body>
+
+</html>

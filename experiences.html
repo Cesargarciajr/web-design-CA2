@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-IE" data-bs-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Irish Experiences | Emerald Escapes</title>
+  <meta name="description"
+    content="Browse and filter 15 Irish experiences by category and price, save favourites and view tour details.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experiences.css">
+
+  <!-- FAVICON -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- SHARED DARK MODE: loaded in <head> so the saved theme applies before the page is drawn -->
+  <script src="theme.js"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+  <a href="#main-content"
+    class="visually-hidden-focusable position-absolute top-0 start-0 bg-white text-dark p-2 z-3">
+    Skip to main content
+  </a>
+
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom py-3" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+          <i class="fa-solid fa-clover text-success me-2" aria-hidden="true"></i>
+          Emerald Escapes
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Open navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="experiences.html">Experiences</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact &amp; Booking</a></li>
+            <li class="nav-item ms-lg-2">
+              <button id="themeToggleBtn" type="button" class="btn btn-outline-success btn-sm theme-toggle"
+                aria-pressed="false">
+                <i class="fa-solid fa-moon me-1" aria-hidden="true"></i>
+                <span class="theme-label">Dark Mode</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-grow-1">
+    <section class="experiences-hero py-5">
+      <div class="container py-lg-3">
+        <p class="text-uppercase fw-semibold mb-2 experiences-kicker">Discover Ireland your way</p>
+        <h1 class="display-5 fw-bold text-body-emphasis mb-3">Explore Irish Experiences</h1>
+        <p class="lead text-body-secondary mb-0 col-lg-8">
+          Browse 15 Irish adventures, compare prices and save the experiences that interest you.
+          Open any card to see more information before sending an enquiry.
+        </p>
+      </div>
+    </section>
+
+    <section class="container py-4" aria-labelledby="filterHeading">
+      <div class="filter-panel border rounded-4 p-3 p-md-4 bg-body-tertiary">
+        <h2 id="filterHeading" class="h4 fw-bold text-body-emphasis mb-3">Find an experience</h2>
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-5">
+            <label for="categoryFilter" class="form-label fw-semibold">Category</label>
+            <select id="categoryFilter" class="form-select">
+              <option value="all">All categories</option>
+              <option value="sport">Sport &amp; culture</option>
+              <option value="doolin">Doolin &amp; coast</option>
+              <option value="history">History &amp; heritage</option>
+              <option value="unique">Unique Ireland</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-5">
+            <label for="priceFilter" class="form-label fw-semibold">Maximum price</label>
+            <select id="priceFilter" class="form-select">
+              <option value="all">Any price</option>
+              <option value="100">Up to EUR 100</option>
+              <option value="150">Up to EUR 150</option>
+              <option value="200">Up to EUR 200</option>
+              <option value="250">Up to EUR 250</option>
+              <option value="300">Up to EUR 300</option>
+              <option value="400">Up to EUR 400</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-2 d-grid">
+            <button id="resetFilters" type="button" class="btn btn-outline-success">
+              <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container pb-5" aria-labelledby="catalogueHeading">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+        <h2 id="catalogueHeading" class="h3 fw-bold text-body-emphasis mb-0">Available experiences</h2>
+        <p id="resultSummary" class="fw-semibold text-body-secondary mb-0" role="status" aria-live="polite">
+          Showing 15 experiences - 0 favourites
+        </p>
+      </div>
+
+      <div id="noResults" class="alert alert-warning d-none" role="status">
+        No experiences match these filters. Try another category or price.
+      </div>
+
+      <div id="experiencesGrid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col experience-column" data-category="sport" data-price="150">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="hurling-final">
+            <img src="images/parteen.jpg" width="653" height="470" loading="lazy" class="card-img-top experience-image"
+              alt="Hurling players competing in a match">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Sport &amp; culture</p>
+              <h3 class="h5 card-title text-body-emphasis">County Final Hurling Weekend</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Clare <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Enjoy the atmosphere of an Irish hurling matchday with local food and a county final.</p>
+              <p class="experience-price mt-auto mb-3">EUR 150</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="hurling-final" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="hurling-final">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="sport" data-price="250">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="play-match">
+            <img src="images/camogie.jpg" width="510" height="392" loading="lazy" class="card-img-top experience-image"
+              alt="Camogie players competing for the ball">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Sport &amp; culture</p>
+              <h3 class="h5 card-title text-body-emphasis">Hurling and Camogie Skills Day</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Clare <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Learn the basic skills of Ireland's field sports in a friendly club setting.</p>
+              <p class="experience-price mt-auto mb-3">EUR 250</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="play-match" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="play-match">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="sport" data-price="299">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="bohs">
+            <img src="images/bohs.jpg" width="1200" height="675" loading="lazy" class="card-img-top experience-image"
+              alt="Football players during a League of Ireland match">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Sport &amp; culture</p>
+              <h3 class="h5 card-title text-body-emphasis">Bohemians FC Matchday Experience</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Dublin <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Discover Irish football culture with a guided visit and match ticket.</p>
+              <p class="experience-price mt-auto mb-3">EUR 299</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="bohs" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="bohs">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="doolin" data-price="150">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="doolin-pub">
+            <img src="images/gorgeous_doolin1.jpg" width="670" height="458" loading="lazy" class="card-img-top experience-image"
+              alt="Colourful buildings in Doolin at sunset">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Doolin &amp; coast</p>
+              <h3 class="h5 card-title text-body-emphasis">Doolin Traditional Pub Tour</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Doolin, Clare <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Visit well-known local pubs and learn about Doolin's traditional music culture.</p>
+              <p class="experience-price mt-auto mb-3">EUR 150</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="doolin-pub" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="doolin-pub">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="doolin" data-price="250">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="doolin-food">
+            <img src="images/gorgeous_doolin2.jpg" width="547" height="365" loading="lazy" class="card-img-top experience-image"
+              alt="Cattle grazing near the village of Doolin">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Doolin &amp; coast</p>
+              <h3 class="h5 card-title text-body-emphasis">Doolin Food and Cafe Tour</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Doolin, Clare <span aria-hidden="true">&bull;</span> 1-2 Days</p>
+              <p class="card-text">Meet local food producers while sampling selected dishes and coffee.</p>
+              <p class="experience-price mt-auto mb-3">EUR 250</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="doolin-food" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="doolin-food">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="doolin" data-price="100">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="doolin-hike">
+            <img src="images/gorgeous_doolin3.jpg" width="597" height="335" loading="lazy" class="card-img-top experience-image"
+              alt="Village road and colourful buildings in Doolin">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Doolin &amp; coast</p>
+              <h3 class="h5 card-title text-body-emphasis">Doolin and Crab Island Hike</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Doolin, Clare <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Walk through the Doolin landscape and finish with coastal views towards Crab Island.</p>
+              <p class="experience-price mt-auto mb-3">EUR 100</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="doolin-hike" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="doolin-hike">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="history" data-price="150">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="collins">
+            <img src="images/michael_collins.jpg" width="476" height="644" loading="lazy" class="card-img-top experience-image portrait-focus"
+              alt="Historical photograph of Michael Collins">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">History &amp; heritage</p>
+              <h3 class="h5 card-title text-body-emphasis">The Michael Collins Experience</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Cork <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Follow important locations connected with Michael Collins in County Cork.</p>
+              <p class="experience-price mt-auto mb-3">EUR 150</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="collins" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="collins">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="history" data-price="250">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="famine">
+            <img src="images/famine.jpg" width="679" height="450" loading="lazy" class="card-img-top experience-image"
+              alt="Famine Memorial sculptures beside the River Liffey in Dublin">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">History &amp; heritage</p>
+              <h3 class="h5 card-title text-body-emphasis">Great Famine Heritage Journey</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>West of Ireland <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">A respectful introduction to places, memorials and stories connected to the Great Famine.</p>
+              <p class="experience-price mt-auto mb-3">EUR 250</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="famine" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="famine">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="history" data-price="200">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="hume">
+            <img src="images/john_hume.jpg" width="444" height="267" loading="lazy" class="card-img-top experience-image"
+              alt="Black-and-white photograph of John Hume being confronted by an armed soldier in Derry">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">History &amp; heritage</p>
+              <h3 class="h5 card-title text-body-emphasis">The John Hume Experience</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Derry <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Explore Derry while learning about John Hume's life and contribution to peace.</p>
+              <p class="experience-price mt-auto mb-3">EUR 200</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="hume" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="hume">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="unique" data-price="175">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="bog">
+            <img src="images/bog.jpg" width="383" height="288" loading="lazy" class="card-img-top experience-image" alt="Irish bogland and distant hills">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Unique Ireland</p>
+              <h3 class="h5 card-title text-body-emphasis">Guided Bogland Adventure</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Cavan <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Discover Ireland's bog landscape with a guide and suitable outdoor equipment.</p>
+              <p class="experience-price mt-auto mb-3">EUR 175</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="bog" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="bog">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="unique" data-price="100">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="foxes">
+            <img src="images/fox.jpg" width="200" height="133" loading="lazy" class="card-img-top experience-image" alt="Close view of a red fox">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Unique Ireland</p>
+              <h3 class="h5 card-title text-body-emphasis">Fantastic Irish Foxes</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Cork <span aria-hidden="true">&bull;</span> 1 Evening</p>
+              <p class="card-text">Join a responsible evening wildlife walk and learn how urban foxes live.</p>
+              <p class="experience-price mt-auto mb-3">EUR 100</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="foxes" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="foxes">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="unique" data-price="400">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="ros-na-run">
+            <img src="images/ros_na_run.jpg" width="316" height="316" loading="lazy" class="card-img-top experience-image contain-image"
+              alt="Ros na Run television programme logo">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Unique Ireland</p>
+              <h3 class="h5 card-title text-body-emphasis">Irish-Language TV Studio Experience</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Galway <span aria-hidden="true">&bull;</span> 1-3 Days</p>
+              <p class="card-text">See how an Irish-language television production works behind the scenes.</p>
+              <p class="experience-price mt-auto mb-3">EUR 400</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="ros-na-run" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="ros-na-run">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="unique" data-price="150">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="weather">
+            <img src="images/rain.jpg" width="191" height="148" loading="lazy" class="card-img-top experience-image contain-image"
+              alt="Humorous image about Irish rain">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Unique Ireland</p>
+              <h3 class="h5 card-title text-body-emphasis">Irish Weather Optimism Tour</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Westmeath <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">A light-hearted outdoor tour about Irish weather, forecasting and local humour.</p>
+              <p class="experience-price mt-auto mb-3">EUR 150</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="weather" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="weather">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="unique" data-price="150">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="grand-tour">
+            <img src="images/grand.jpg" width="447" height="447" loading="lazy" class="card-img-top experience-image"
+              alt="Framed print showing the Irish expression it is grand">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Unique Ireland</p>
+              <h3 class="h5 card-title text-body-emphasis">The Grand Tour</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Dublin <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Explore the many meanings of the word "grand" with a local comedy guide.</p>
+              <p class="experience-price mt-auto mb-3">EUR 150</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="grand-tour" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="grand-tour">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col experience-column" data-category="unique" data-price="100">
+          <article class="card h-100 experience-card bg-body-tertiary border" data-experience-id="potholes">
+            <img src="images/potholes.jpg" width="547" height="365" loading="lazy" class="card-img-top experience-image"
+              alt="Country road with several potholes">
+            <div class="card-body d-flex flex-column">
+              <p class="category-label mb-2">Unique Ireland</p>
+              <h3 class="h5 card-title text-body-emphasis">Mind the Pothole Scenic Byway</h3>
+              <p class="small text-body-secondary mb-2"><i class="fa-solid fa-location-dot me-1"
+                  aria-hidden="true"></i>Donegal <span aria-hidden="true">&bull;</span> 1 Day</p>
+              <p class="card-text">Take a humorous guided journey through dramatic Donegal scenery and rural roads.</p>
+              <p class="experience-price mt-auto mb-3">EUR 100</p>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-success favourite-btn flex-grow-1"
+                  data-experience-id="potholes" aria-pressed="false">
+                  <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save</span>
+                </button>
+                <button type="button" class="btn btn-success details-btn flex-grow-1" data-bs-toggle="modal"
+                  data-bs-target="#experienceModal" data-experience-id="potholes">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="experienceModal" tabindex="-1" aria-labelledby="experienceModalTitle"
+    aria-describedby="experienceModalDescription" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header align-items-start">
+          <div>
+            <p class="category-label mb-1">Experience details</p>
+            <h2 class="modal-title h3 fw-bold" id="experienceModalTitle">Experience title</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close details"></button>
+        </div>
+
+        <div class="modal-body p-3 p-md-4">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+              <img id="modalImage" src="images/parteen.jpg" class="img-fluid rounded-3 modal-hero-image"
+                alt="">
+            </div>
+            <div class="col-lg-5">
+              <div class="details-panel bg-body-tertiary border rounded-3 p-3 p-md-4">
+                <h3 class="h5 fw-bold mb-3">At a glance</h3>
+                <dl class="mb-0">
+                  <div class="detail-row">
+                    <dt class="text-body-secondary">Location</dt>
+                    <dd id="modalLocation" class="fw-semibold">Clare</dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt class="text-body-secondary">Duration</dt>
+                    <dd id="modalDuration" class="fw-semibold">1 Day</dd>
+                  </div>
+                  <div class="detail-row">
+                    <dt class="text-body-secondary">Price</dt>
+                    <dd id="modalPrice" class="fw-bold text-success">EUR 150</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <section class="mt-4" aria-labelledby="aboutExperienceHeading">
+            <h3 id="aboutExperienceHeading" class="h5 fw-bold">About this experience</h3>
+            <p id="experienceModalDescription" class="mb-0">Experience description.</p>
+          </section>
+
+          <section class="mt-4" aria-labelledby="expectHeading">
+            <h3 id="expectHeading" class="h5 fw-bold">What to expect</h3>
+            <ul id="modalHighlights" class="list-group list-group-flush highlights-list"></ul>
+          </section>
+
+          <div id="modalNote" class="alert alert-warning mt-4 mb-0"></div>
+        </div>
+
+        <div class="modal-footer flex-column flex-sm-row">
+          <button id="modalFavouriteBtn" type="button" class="btn btn-outline-success" aria-pressed="false">
+            <i class="fa-regular fa-heart me-1" aria-hidden="true"></i><span>Save to favourites</span>
+          </button>
+          <a id="modalEnquireLink" href="contact.html" class="btn btn-success">Enquire about this experience</a>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer text-white mt-auto py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h2 class="h4 fw-bold text-white">
+            <i class="fa-solid fa-clover me-2" aria-hidden="true"></i>Emerald Escapes
+          </h2>
+          <p class="mb-0">Authentic Irish adventures, local culture and unforgettable experiences.</p>
+        </div>
+        <div class="col-md-3">
+          <h2 class="h5 fw-semibold text-white">Quick Links</h2>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="about.html">About</a></li>
+            <li class="mb-2"><a href="experiences.html">Experiences</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h2 class="h5 fw-semibold text-white">Plan Your Trip</h2>
+          <p>Ready for your Irish adventure?</p>
+          <a href="contact.html" class="btn btn-success">Contact us</a>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="text-center small">&copy; 2026 Emerald Escapes. Student group project.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+  <script src="experiences.js"></script>
+</body>
+
+</html>

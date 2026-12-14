@@ -1,0 +1,14 @@
+.mission-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.card:hover { 
+    border-color: green;
+}
+
+.faq-filter {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}

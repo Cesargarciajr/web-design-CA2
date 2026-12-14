@@ -1,0 +1,89 @@
+/* Irish colours tint on the hero section */
+.hero-section {
+  background:
+    linear-gradient(120deg, rgba(22, 101, 52, 0.08), rgba(241, 197, 117, 0.12)),
+    var(--bs-body-bg);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* Aspect ratio and framing for the Cliffs of Moher pic*/
+.hero-img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 2px solid rgba(22, 101, 52, 0.15);
+}
+
+/* Interactive 3-step cards in "Your Adventure Starts Here" */
+.step-card {
+  background-color: var(--bs-body-bg);
+  border: 1.5px solid var(--bs-border-color);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(22, 101, 52, 0.5);
+}
+
+.step-card.active {
+  border-color: #198754;
+  background-color: rgba(25, 135, 84, 0.1);
+}
+
+
+/* Hover lift on Featured Experiences and Fast Experience Finder bits */
+.featured-experiences .card{
+  border: 1px solid var(--bs-border-color) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.featured-experiences .card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 0.65rem 1.3rem rgba(18, 71, 46, 0.12) !important;
+}
+
+/* Gold highlight ring when tabbing through buttons, dropdowns and links with a keyboard (press tab on the page a few times to see) */
+.btn:focus-visible,
+.step-card:focus-visible,
+.nav-link:focus-visible {
+  outline: 3px solid var(--ee-accent);
+  outline-offset: 2px;
+}
+
+/* Dark mode adjustments for both hero gradient and the card borders */
+[data-bs-theme="dark"] .hero-section {
+  background:
+    linear-gradient(120deg, rgba(22, 101, 52, 0.24), rgba(241, 197, 117, 0.08)),
+    var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] .hero-img {
+  border-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .step-card.active {
+  border-color: #2ea06b;
+  background-color: rgba(46, 160, 107, 0.16);
+}
+
+/* Stops cards shifting upwards when tapped on small phone screens */
+@media (max-width: 575.98px) {
+  .featured-experiences .card:hover, .step-card:hover{
+    transform: none;
+  }
+}
+
+/* This makes all three featured Experiences card photos the same height and crops em cleanly */
+.featured-card-img {
+  width: 100%;
+  height: auto; /* let aspect-ratio win over the HTML height attribute */
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* This shifts the framing downward a small bit so more of Collins's head is visible */
+.collins-img {
+  object-position: center 5%;
+}
