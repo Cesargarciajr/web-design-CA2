@@ -14,14 +14,16 @@
 
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- BOOTSTRAP 5.3.9 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 
   <!-- FONT AWESOME -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet"></noscript>
 
   <!-- SHARED CSS -->
   <link rel="stylesheet" href="style.css">
@@ -411,10 +413,14 @@
           <!-- IMAGE COLUMN: banner on top for mobile, full-height panel on the right for desktop -->
           <div class="col-12 col-lg-5 order-first order-lg-last position-relative contact-image">
 
-            <img src="images/ireland-countryside-coast.webp" width="1200" height="1200"
+            <img src="images/ireland-countryside-coast-800.webp"
+              srcset="images/ireland-countryside-coast-480.webp 480w,
+                      images/ireland-countryside-coast-800.webp 800w,
+                      images/ireland-countryside-coast.webp 1200w"
+              sizes="(min-width: 992px) 550px, 100vw"
+              width="800" height="800" fetchpriority="high"
               class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
-              alt="Illustration of travellers overlooking Ireland's green countryside and dramatic Atlantic coastline"
-              loading="lazy">
+              alt="Illustration of travellers overlooking Ireland's green countryside and dramatic Atlantic coastline">
 
           </div>
 
