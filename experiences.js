@@ -1,3 +1,6 @@
+/* jshint esversion: 6, browser: true */
+/* globals bootstrap */
+
 document.addEventListener('DOMContentLoaded', function () {
   /*
     This object stores the extra information shown in the modal.
@@ -192,9 +195,9 @@ document.addEventListener('DOMContentLoaded', function () {
     try {
       const stored = JSON.parse(localStorage.getItem(FAVOURITES_KEY));
       // Only keep IDs that still exist, in case the experience list changes.
-      return Array.isArray(stored)
-        ? stored.filter(function (id) { return id in experienceDetails; })
-        : [];
+      return Array.isArray(stored) ?
+        stored.filter(function (id) { return id in experienceDetails; }) :
+        [];
     } catch (error) {
       return [];
     }
@@ -334,8 +337,12 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   modalElement.addEventListener('show.bs.modal', function (event) {
+    // When a "View Details" button opens the modal, it tells us which experience to show.
+    // When the modal is opened from a link (see below), it has already been filled.
     const openingButton = event.relatedTarget;
-    fillModal(openingButton.dataset.experienceId);
+    if (openingButton) {
+      fillModal(openingButton.dataset.experienceId);
+    }
   });
 
   modalFavouriteButton.addEventListener('click', function () {
@@ -346,4 +353,35 @@ document.addEventListener('DOMContentLoaded', function () {
   savedExperiences.forEach(refreshFavouriteButtons);
 
   filterExperiences();
+
+  /*
+    Open a specific experience from a link, e.g. the home page's
+    "View Experience" buttons: experiences.html?experience=collins
+    The matching card is scrolled into view behind the modal, and focus
+    returns to its "View Details" button when the modal is closed.
+  */
+  function openLinkedExperience() {
+    const linkedId = new URLSearchParams(window.location.search).get('experience');
+
+    if (!linkedId || !experienceDetails[linkedId]) {
+      return;
+    }
+
+    const detailsButton = document.querySelector(
+      '[data-bs-target="#experienceModal"][data-experience-id="' + linkedId + '"]'
+    );
+
+    if (detailsButton) {
+      detailsButton.closest('.experience-column').scrollIntoView({ block: 'center' });
+
+      modalElement.addEventListener('hidden.bs.modal', function () {
+        detailsButton.focus();
+      }, { once: true });
+    }
+
+    fillModal(linkedId);
+    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  }
+
+  openLinkedExperience();
 });

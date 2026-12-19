@@ -1,3 +1,5 @@
+/* jshint esversion: 6, browser: true */
+
 document.addEventListener("DOMContentLoaded", function(){
 
     const filterButtons = document.querySelectorAll(".faq-filter");

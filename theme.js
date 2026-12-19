@@ -1,3 +1,5 @@
+/* jshint esversion: 6, browser: true */
+
 /* SHARED DARK MODE
 
    This file is loaded in the <head> of every page (not at the end of

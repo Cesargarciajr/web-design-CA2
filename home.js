@@ -1,3 +1,5 @@
+/* jshint esversion: 6, browser: true */
+
 /* HOME PAGE - "YOUR ADVENTURE STARTS HERE"
    Clicking one of the three step cards swaps the title, description
    and link shown underneath it. */

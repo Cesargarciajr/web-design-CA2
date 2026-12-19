@@ -1,3 +1,6 @@
+/* jshint esversion: 6, browser: true */
+/* globals bootstrap */
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const form = document.getElementById("bookingForm");
@@ -38,9 +41,9 @@ document.addEventListener("DOMContentLoaded", () => {
         experience.required = isBooking;
         bookingDate.required = isBooking;
 
-        const helpText = isBooking
-            ? "Required for booking enquiries."
-            : "Optional for other enquiries.";
+        const helpText = isBooking ?
+            "Required for booking enquiries." :
+            "Optional for other enquiries.";
 
         document.getElementById("experienceHelp").textContent =
             helpText;
@@ -133,9 +136,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const confirmSend = document.getElementById("confirmSend");
 
     function selectedText(select, fallback) {
-        return select.value
-            ? select.selectedOptions[0].textContent.trim()
-            : fallback;
+        return select.value ?
+            select.selectedOptions[0].textContent.trim() :
+            fallback;
     }
 
     function formatDate(value) {
