@@ -1,10 +1,11 @@
 /* EXPERIENCES PAGE - PAGE-SPECIFIC STYLES */
 
 .experiences-hero {
-  background:
-    linear-gradient(90deg, rgba(22, 101, 52, 0.12), rgba(241, 197, 117, 0.14)),
-    var(--bs-body-bg);
-  border-bottom: 1px solid var(--bs-border-color);
+  background-color: var(--bs-body-bg);
+  background-image:
+    linear-gradient(90deg, rgba(22, 101, 52, 0.12), rgba(241, 197, 117, 0.14));
+  border-bottom: 1px solid;
+  border-bottom-color: var(--bs-border-color);
 }
 
 .experiences-kicker,
@@ -73,7 +74,8 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 1rem;
   padding: 0.75rem 0;
-  border-bottom: 1px solid var(--bs-border-color);
+  border-bottom: 1px solid;
+  border-bottom-color: var(--bs-border-color);
 }
 
 .detail-row:last-child {
@@ -93,14 +95,15 @@
 .btn:focus-visible,
 .form-select:focus-visible,
 .nav-link:focus-visible {
-  outline: 3px solid var(--ee-accent);
+  /* #F1C575 = --ee-accent (written out because the W3C validator can't check variables here) */
+  outline: 3px solid #F1C575;
   outline-offset: 2px;
 }
  
 [data-bs-theme="dark"] .experiences-hero {
-  background:
-    linear-gradient(90deg, rgba(22, 101, 52, 0.25), rgba(241, 197, 117, 0.08)),
-    var(--bs-body-bg);
+  background-color: var(--bs-body-bg);
+  background-image:
+    linear-gradient(90deg, rgba(22, 101, 52, 0.25), rgba(241, 197, 117, 0.08));
 }
 
 [data-bs-theme="dark"] .category-label,
